@@ -100,14 +100,13 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#f4f7f5] flex text-charcoal">
-      
+
       {/* ---------------------------------------------------- */}
       {/* SIDEBAR (Desktop Fixed, Mobile Drawer)               */}
       {/* ---------------------------------------------------- */}
-      <aside className={`fixed inset-y-0 left-0 z-40 bg-[#0f2416] text-white flex flex-col justify-between transition-all duration-300 shadow-2xl ${
-        isSidebarOpen ? 'w-64' : 'w-20'
-      } ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
-        
+      <aside className={`fixed inset-y-0 left-0 z-40 bg-[#0f2416] text-white flex flex-col justify-between transition-all duration-300 shadow-2xl ${isSidebarOpen ? 'w-64' : 'w-20'
+        } ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+
         {/* Brand / Logo */}
         <div>
           <div className="h-20 flex items-center justify-between px-5 border-b border-white/10">
@@ -127,8 +126,8 @@ export const AdminLayout: React.FC = () => {
               )}
             </Link>
 
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(false)}
               className="lg:hidden text-gray-400 hover:text-white"
             >
@@ -159,23 +158,21 @@ export const AdminLayout: React.FC = () => {
                   key={item.path}
                   to={item.path}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs transition-all group relative ${
-                    isActive
-                      ? 'bg-safari-gold text-forest shadow-md font-bold'
-                      : 'text-gray-300 hover:bg-white/10 hover:text-white'
-                  }`}
+                  className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs transition-all group relative ${isActive
+                    ? 'bg-safari-gold text-forest shadow-md font-bold'
+                    : 'text-gray-300 hover:bg-white/10 hover:text-white'
+                    }`}
                   title={!isSidebarOpen ? item.label : undefined}
                 >
                   <i className={`fas ${item.icon} text-sm flex-shrink-0 w-5 text-center ${isActive ? 'text-forest' : 'text-safari-gold group-hover:scale-110 transition-transform'}`}></i>
-                  
+
                   {isSidebarOpen && (
                     <span className="truncate flex-1">{item.label}</span>
                   )}
 
                   {isSidebarOpen && item.badge && (
-                    <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded uppercase ${
-                      isActive ? 'bg-forest text-white' : 'bg-safari-gold text-forest'
-                    }`}>
+                    <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded uppercase ${isActive ? 'bg-forest text-white' : 'bg-safari-gold text-forest'
+                      }`}>
                       {item.badge}
                     </span>
                   )}
@@ -188,10 +185,10 @@ export const AdminLayout: React.FC = () => {
         {/* User Footer in Sidebar */}
         <div className="p-4 border-t border-white/10 bg-black/25">
           <div className="flex items-center gap-3 overflow-hidden">
-            <img 
-              src={user.avatarUrl} 
-              alt={user.fullName} 
-              className="w-9 h-9 rounded-full object-cover border-2 border-safari-gold/50 flex-shrink-0" 
+            <img
+              src={user.avatarUrl}
+              alt={user.fullName}
+              className="w-9 h-9 rounded-full object-cover border-2 border-safari-gold/50 flex-shrink-0"
             />
             {isSidebarOpen && (
               <div className="truncate flex-1">
@@ -200,7 +197,7 @@ export const AdminLayout: React.FC = () => {
               </div>
             )}
             {isSidebarOpen && (
-              <button 
+              <button
                 type="button"
                 onClick={logout}
                 title="Log Out"
@@ -216,7 +213,7 @@ export const AdminLayout: React.FC = () => {
 
       {/* Backdrop for Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div 
+        <div
           onClick={() => setIsMobileMenuOpen(false)}
           className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"
         ></div>
@@ -225,13 +222,12 @@ export const AdminLayout: React.FC = () => {
       {/* ---------------------------------------------------- */}
       {/* MAIN CONTENT AREA                                    */}
       {/* ---------------------------------------------------- */}
-      <div className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ${
-        isSidebarOpen ? 'lg:pl-64' : 'lg:pl-20'
-      }`}>
-        
+      <div className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ${isSidebarOpen ? 'lg:pl-64' : 'lg:pl-20'
+        }`}>
+
         {/* Top Navbar */}
         <header className="h-16 bg-white border-b border-gray-200 sticky top-0 z-20 px-4 md:px-8 flex items-center justify-between shadow-sm">
-          
+
           {/* Left Controls */}
           <div className="flex items-center gap-3">
             <button
@@ -288,7 +284,7 @@ export const AdminLayout: React.FC = () => {
 
           {/* Right Profile & Notifications */}
           <div className="flex items-center gap-3">
-            
+
             {/* Notification Bell */}
             <div className="relative">
               <button
@@ -332,10 +328,10 @@ export const AdminLayout: React.FC = () => {
                 <span className="text-xs font-bold text-forest hidden md:block max-w-[120px] truncate">
                   {user.fullName.split(' ')[0]}
                 </span>
-                <img 
-                  src={user.avatarUrl} 
-                  alt={user.fullName} 
-                  className="w-8 h-8 rounded-full object-cover border border-forest/30" 
+                <img
+                  src={user.avatarUrl}
+                  alt={user.fullName}
+                  className="w-8 h-8 rounded-full object-cover border border-forest/30"
                 />
               </button>
 
@@ -357,9 +353,8 @@ export const AdminLayout: React.FC = () => {
                       <button
                         key={r}
                         onClick={() => handleRoleSwitch(r)}
-                        className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-between ${
-                          user.role === r ? 'bg-forest text-safari-gold font-bold' : 'hover:bg-gray-100 text-charcoal'
-                        }`}
+                        className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-between ${user.role === r ? 'bg-forest text-safari-gold font-bold' : 'hover:bg-gray-100 text-charcoal'
+                          }`}
                       >
                         <span className="capitalize">{r.replace('_', ' ')}</span>
                         {user.role === r && <i className="fas fa-check text-[10px]"></i>}

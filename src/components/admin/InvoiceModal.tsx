@@ -24,7 +24,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ booking, onClose }) 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-3xl max-w-2xl w-full p-8 md:p-10 shadow-2xl relative my-8 text-charcoal print:p-0 print:shadow-none print:m-0">
-        
+
         {/* Controls (Hidden on Print) */}
         <div className="flex items-center justify-between pb-6 border-b border-gray-100 mb-6 print:hidden">
           <div className="flex items-center gap-2">
@@ -50,7 +50,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ booking, onClose }) 
 
         {/* Invoice Body (Printed) */}
         <div className="space-y-8">
-          
+
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
             <div>
@@ -72,9 +72,8 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ booking, onClose }) 
               <span className="text-2xl font-black text-forest block">INVOICE</span>
               <span className="text-xs font-bold text-gray-500 block">#{invoiceNumber}</span>
               <span className="text-xs text-gray-400 block mt-1">Date: {new Date(booking.createdAt).toLocaleDateString()}</span>
-              <span className={`inline-block mt-2 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                booking.paymentStatus === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-              }`}>
+              <span className={`inline-block mt-2 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${booking.paymentStatus === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                }`}>
                 Payment: {booking.paymentStatus.toUpperCase()}
               </span>
             </div>

@@ -41,12 +41,12 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-center pt-24 pb-8 px-4 overflow-hidden">
+    <div className="min-h-screen relative flex flex-col justify-center pt-24 pb-8 px-4 overflow-hidden bg-[#1a3622]">
       {/* Background with Dark Overlay */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black/50 z-10"></div>
+      <div className="absolute inset-0 z-0 bg-[#1a3622]">
+        <div className="absolute inset-0 bg-black/60 z-10"></div>
         <img 
-          src={`${import.meta.env.BASE_URL}login-bg.jpg`} 
+          src="https://images.unsplash.com/photo-1547970810-dc1eac3ac11c?auto=format&fit=crop&w=1920&q=80" 
           alt="Sri Lanka Background" 
           className="w-full h-full object-cover"
         />

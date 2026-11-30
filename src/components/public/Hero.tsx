@@ -5,16 +5,16 @@ const Hero = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative h-screen min-h-[800px] flex flex-col justify-center overflow-hidden">
-      {/* Background Video */}
-      <div className="absolute inset-0 w-full h-full">
-        <div className="absolute inset-0 bg-black/40 z-10"></div>
+    <section className="relative h-screen min-h-[800px] flex flex-col justify-center overflow-hidden bg-[#1a3622]">
+      {/* Background Video with Fast Poster Fallback */}
+      <div className="absolute inset-0 w-full h-full bg-[#1a3622]">
+        <div className="absolute inset-0 bg-black/50 z-10"></div>
         <video
           autoPlay
           loop
           muted
           playsInline
-          poster={`${import.meta.env.BASE_URL}login-bg.jpg`}
+          poster="https://images.unsplash.com/photo-1547970810-dc1eac3ac11c?auto=format&fit=crop&w=1920&q=80"
           className="w-full h-full object-cover"
         >
           <source src={`${import.meta.env.BASE_URL}12.mp4`} type="video/mp4" />
